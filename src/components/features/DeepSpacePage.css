@@ -1,0 +1,142 @@
+.deep-space {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.deep-space-scene {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.deep-space-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  touch-action: none;
+  will-change: transform;
+}
+
+/* ── Core: perfectly circular, sized by JS ── */
+.hero-orb__core {
+  position: relative;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 2;
+  transition: transform 0.25s ease;
+  will-change: filter, transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-orb__core:hover { transform: scale(1.45) !important; }
+
+/* ── Glow: radial halo behind the dot ── */
+.hero-orb__glow {
+  position: absolute;
+  border-radius: 50%;   /* ← was missing, caused rectangle */
+  pointer-events: none;
+}
+
+/* ── Dot: pure radial glow, no hard edge — matches floating particles ── */
+.hero-orb__dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,230,160,0.8) 25%, rgba(255,200,80,0.3) 55%, transparent 75%);
+  pointer-events: none;
+  filter: blur(1.5px);
+}
+
+.hero-orb__connector {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.hero-orb__line {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  margin-top: 8px;
+  will-change: height;
+}
+
+.hero-orb__label {
+  margin-top: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  transition: color 0.3s ease;
+}
+.hero-orb__label:hover { color: #fff; }
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .hero-orb__label span { display: none; }
+  .hero-orb__label::after { content: "Tap"; }
+
+  .hero-orb__core {
+    transform: scale(1.4);
+    padding: 10px;
+    margin: -10px;
+  }
+
+  .hero-orb__connector { margin-top: 4px; }
+
+  .hero-orb__line {
+    margin-top: 4px;
+    height: 30px !important;
+  }
+
+  .hero-orb[style*="left: 9"],
+  .hero-orb[style*="left: 8"] { transform: translateX(-20px); }
+
+  .hero-orb[style*="left: 0"],
+  .hero-orb[style*="left: 1"] { transform: translateX(20px); }
+
+  .hero-orb__core {
+    min-width: 35px;
+    min-height: 35px;
+  }
+
+  .hero-orb__label {
+    font-size: 9px;
+    padding: 6px 10px;
+    max-width: 90px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-orb__line { max-height: 35px; }
+}
+
+@media (max-width: 480px) {
+  .hero-orb__label {
+    font-size: 8px;
+    padding: 5px 8px;
+  }
+}
